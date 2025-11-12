@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Monitoramento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <header>
+            <h1>Dashboard de Monitoramento — ESP32</h1>
+        </header>
+
+        <main>
+            <!-- Cards com valores atuais -->
+            <div class="cards-container">
+                <div class="card">
+                    <h2>Temperatura Atual</h2>
+                    <p id="temperatura">-- °C</p>
+                </div>
+
+                <div class="card">
+                    <h2>Umidade Atual</h2>
+                    <p id="umidade">-- %</p>
+                </div>
+
+                <div class="card">
+                    <h2>Luminosidade Atual</h2>
+                    <p id="luminosidade">-- lx</p>
+                </div>
+            </div>
+
+            <!-- Gráficos lado a lado -->
+            <div class="charts-row">
+                <div class="chart-container">
+                    <h3>Gráfico de Temperatura</h3>
+                    <canvas id="tempChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Gráfico de Umidade</h3>
+                    <canvas id="umidChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Gráfico de luminosidade -->
+            <div class="chart-container">
+                <h3>Gráfico de Luminosidade</h3>
+                <canvas id="lightChart"></canvas>
+            </div>
+        </main>
+
+        <footer>
+            <p>Desenvolvido com ESP32, DHT11, Sensor LDR, MicroPython e Firebase</p>
+        </footer>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Script principal -->
+    <script src="script.js"></script>
+
+</body>
+</html>
